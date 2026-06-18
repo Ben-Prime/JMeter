@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Card Withdrawal">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Constant Throughput Timer">
+        <intProp name="calcMode">2</intProp>
+        <doubleProp>
+          <name>throughput</name>
+          <value>60.0</value>
+          <savedValue>0.0</savedValue>
+        </doubleProp>
+      </ConstantThroughputTimer>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <com.blazemeter.jmeter.controller.ParallelSampler guiclass="com.blazemeter.jmeter.controller.ParallelControllerGui" testclass="com.blazemeter.jmeter.controller.ParallelSampler" testname="bzm - Parallel Controller" enabled="true">
+          <intProp name="MAX_THREAD_NUMBER">6</intProp>
+          <boolProp name="PARENT_SAMPLE">false</boolProp>
+          <boolProp name="LIMIT_MAX_THREAD_NUMBER">false</boolProp>
+        </com.blazemeter.jmeter.controller.ParallelSampler>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Card Withdrawal" enabled="false">
+            <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.path">/cards/api/process/200</stringProp>
+            <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">{&#xd;
+    &quot;Field2&quot;: &quot;5199110358215652&quot;,&#xd;
+    &quot;Field3&quot;: &quot;000000&quot;,&#xd;
+    &quot;Field4&quot;: &quot;000000001000&quot;,&#xd;
+    &quot;Field7&quot;: &quot;0704145013&quot;,&#xd;
+    &quot;Field11&quot;: &quot;889881&quot;,&#xd;
+    &quot;Field12&quot;: &quot;145013&quot;,&#xd;
+    &quot;Field13&quot;: &quot;0714&quot;,&#xd;
+    &quot;Field14&quot;: &quot;2702&quot;,&#xd;
+    &quot;Field18&quot;: &quot;7361&quot;,&#xd;
+    &quot;Field22&quot;: &quot;051&quot;,&#xd;
+    &quot;Field23&quot;: &quot;001&quot;,&#xd;
+    &quot;Field25&quot;: &quot;00&quot;,&#xd;
+    &quot;Field26&quot;: &quot;04&quot;,&#xd;
+    &quot;Field28&quot;: &quot;C00000000&quot;,&#xd;
+    &quot;Field32&quot;: &quot;100616&quot;,&#xd;
+    &quot;Field35&quot;: &quot;5199110358215652D2702221014110355F&quot;,&#xd;
+    &quot;Field37&quot;: &quot;${rrn}&quot;,&#xd;
+    &quot;Field40&quot;: &quot;221&quot;,&#xd;
+    &quot;Field41&quot;: &quot;2076JX09&quot;,&#xd;
+    &quot;Field42&quot;: &quot;040026005003566&quot;,&#xd;
+    &quot;Field43&quot;: &quot;APPZONE LIMITED         LA          LANG&quot;,&#xd;
+    &quot;Field49&quot;: &quot;566&quot;,&#xd;
+    &quot;Field55&quot;: &quot;820239008407A0000000041010950500800088009F26080B393DB8FB407F2C9F2701009F10120110275003020400E97100000000000000FF9F370452DA27759F360201099A032407049C01009F02060000000010009F03060000000000005F2A0205669F1A0205669F03060000000000009F3303E0F0C89F34034403029F3501229F090200009F410400000001&quot;,&#xd;
+    &quot;Field123&quot;: &quot;510101511344101&quot;&#xd;
+}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Authorization</stringProp>
+                  <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJQaG9uZU51bWJlciI6IjA4MDg0NTQ4ODgwIiwiSW5zdGl0dXRpb25Db2RlIjoiMTAwNjg0IiwiVGVybWluYWxJZCI6IjJJU0FaQzJFIiwiQWdlbnRDb2RlIjoiMDAwNTc2NDkiLCJEZXZpY2VJZCI6Ijk4MjIwNTE0OTg5MDEwIiwiRGV2aWNlVmVyc2lvbiI6IjEuOS44LjIiLCJuYmYiOjE3NDA0Nzg2MjUsImV4cCI6MTc0MDU2NTAyNSwiaWF0IjoxNzQwNDc4NjI1LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0LyIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3QvIn0.jNR1N1oF24MiMhLYpYHEdEBL3oTaLzwOr8hQKTzqeK4</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree/>
+            <RandomVariableConfig guiclass="TestBeanGUI" testclass="RandomVariableConfig" testname="Random Variable" enabled="true">
+              <stringProp name="maximumValue">130020200000</stringProp>
+              <stringProp name="minimumValue">110137789879</stringProp>
+              <stringProp name="outputFormat"></stringProp>
+              <boolProp name="perThread">true</boolProp>
+              <stringProp name="randomSeed"></stringProp>
+              <stringProp name="variableName">rrn</stringProp>
+            </RandomVariableConfig>
+            <hashTree/>
+          </hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Validate Limit">
+            <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.path">/cards/api/limits/validate</stringProp>
+            <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">{&#xd;
+ 	&quot;Amount&quot;: 10000&#xd;
+}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Authorization</stringProp>
+                  <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJQaG9uZU51bWJlciI6IjA4MDg0NTQ4ODgwIiwiSW5zdGl0dXRpb25Db2RlIjoiMTAwNjg0IiwiVGVybWluYWxJZCI6IjJJU0FaQzJFIiwiQWdlbnRDb2RlIjoiMDAwNTc2NDkiLCJEZXZpY2VJZCI6Ijk4MjIwNTE0OTg5MDEwIiwiRGV2aWNlVmVyc2lvbiI6IjEuOS44LjIiLCJuYmYiOjE3NDA0Nzg2MjUsImV4cCI6MTc0MDU2NTAyNSwiaWF0IjoxNzQwNDc4NjI1LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0LyIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3QvIn0.jNR1N1oF24MiMhLYpYHEdEBL3oTaLzwOr8hQKTzqeK4</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
