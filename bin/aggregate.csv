@@ -1,0 +1,3 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1755494973908,4935,Cluster API - GET Wallet Balance,200,OK,parallel bzm - Parallel Controller,text,true,,443,1697,2,1,https://cluster.africa/clusterapi/api/settlements/getwalletbalance,4926,0,4688
+1755494973908,5229,Cluster API - Search Agents,200,OK,parallel bzm - Parallel Controller,text,true,,32715,1827,1,1,https://cluster.africa/ClusterApi/api/Agents/Search,4980,0,4687

@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer">
+        <stringProp name="ConstantTimer.delay">300</stringProp>
+      </ConstantTimer>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">5</intProp>
+        <intProp name="ThreadGroup.ramp_time">2</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <com.blazemeter.jmeter.controller.ParallelSampler guiclass="com.blazemeter.jmeter.controller.ParallelControllerGui" testclass="com.blazemeter.jmeter.controller.ParallelSampler" testname="bzm - Parallel Controller" enabled="false">
+          <intProp name="MAX_THREAD_NUMBER">10</intProp>
+          <boolProp name="PARENT_SAMPLE">false</boolProp>
+          <boolProp name="LIMIT_MAX_THREAD_NUMBER">false</boolProp>
+        </com.blazemeter.jmeter.controller.ParallelSampler>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\resultstree.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="TableVisualizer" testclass="ResultCollector" testname="View Results in Table" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\resultstable.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\summary.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\aggregate.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\graph.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\responsetime.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <Summariser guiclass="SummariserGui" testclass="Summariser" testname="Generate Summary Results" enabled="false"/>
+        <hashTree/>
+        <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="Simple Data Writer" enabled="false">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\bjegede\Desktop\apache-jmeter-5.6.3-Test\apache-jmeter-5.6.3\bin\data.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="AssertionVisualizer" testclass="ResultCollector" testname="Assertion Results">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - Search Funds Transfer Report">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/clusterapi/api/Reports/FundsTransferTransactionsReport</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;FromDate&quot;: &quot;2024-11-01T00:00:00&quot;,&#xd;
+    &quot;ToDate&quot;: &quot;2024-11-25T23:59:59&quot;,&#xd;
+    &quot;StartIndex&quot;: 0,&#xd;
+    &quot;MaxSize&quot;: 10&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.custom_message"></stringProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - Agent Transaction Summary" enabled="false">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/clusterapi/api/Reports/AgentTransactionSummaryReport</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;FromDate&quot;: &quot;2024-11-21T00:00:00&quot;,&#xd;
+    &quot;ToDate&quot;: &quot;2024-11-25T23:59:59&quot;,&#xd;
+    &quot;StartIndex&quot;: 0,&#xd;
+    &quot;MaxSize&quot;: 10&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - GET Wallet Balance" enabled="false">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/clusterapi/api/settlements/getwalletbalance</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - Search Audit Trail" enabled="false">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/clusterapi/api/audittrails/search</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;From&quot;: &quot;2020-08-25T03:03:05.516Z&quot;,&#xd;
+    &quot;To&quot;: &quot;2025-08-25T03:03:05.516Z&quot;,&#xd;
+    &quot;FromDate&quot;: &quot;2020-08-25&quot;,&#xd;
+    &quot;ToDate&quot;: &quot;2025-08-25&quot;,&#xd;
+    &quot;StartIndex&quot;: 0,&#xd;
+    &quot;MaxSize&quot;: 10&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU2MDk4MTM2LCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.C09Hi7LNYEROVWRnpo8vpJiP3Mpj-GOhfBn5PRRbusI</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU2MDk4MTM2LCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.C09Hi7LNYEROVWRnpo8vpJiP3Mpj-GOhfBn5PRRbusI</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - Search Agents" enabled="false">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/ClusterApi/api/Agents/Search</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;FromDate&quot;: &quot;2019-11-22T00:00:00&quot;,&#xd;
+    &quot;ToDate&quot;: &quot;2024-11-22T23:59:59&quot;,&#xd;
+    &quot;StartIndex&quot;: 0,&#xd;
+    &quot;MaxSize&quot;: 10&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU2MTY3MTUxLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.LK9usVD7EPsLCawP2f-ye7iVpFRsaI-IxMr3frIJOIk</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU2MTY3MTUxLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.LK9usVD7EPsLCawP2f-ye7iVpFRsaI-IxMr3frIJOIk</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Cluster API - GET Service Configuration" enabled="false">
+          <stringProp name="HTTPSampler.domain">cluster.africa</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/clusterapi/api/institutions/getserviceconfiguration/100788</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Cookie</stringProp>
+                <stringProp name="Header.value">access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImZhbWlja2kiLCJmaXJzdG5hbWUiOiJGYWJpYW4iLCJsYXN0bmFtZSI6IkFtaWNraSIsInBob25lbnVtYmVyIjoiMDcwMzc4NTc5ODUiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJmYW1pY2tpQGFwcHpvbmVncm91cC5jb20iLCJpbnN0aXR1dGlvbmNvZGUiOiIxMDA3ODgiLCJpbnN0aXR1dGlvbmlkIjoiMjYiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9nZW5kZXIiOiJNYWxlIiwidmlld3Njb3BlIjoiR2xvYmFsIiwidmlld3Njb3BlaWRzIjoiIiwidXNlcmlkIjoiODUiLCJ1c2Vycm9sZWlkIjoiMSIsInVzZXJyb2xlbmFtZSI6IlN1cGVyIEFkbWluIiwidXNlcmNhdGVnb3J5IjoiU2VydmljZVByb3ZpZGVyIiwiZXhwIjoxNzU1NTA0MzEwLCJpc3MiOiJodHRwOi8vY2x1c3Rlci5hZnJpY2EvIn0.UAls1d0F-kphNeVXNERbVwltDzrBS4NWLMknleC5jjU</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

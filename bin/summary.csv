@@ -1,0 +1,36 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1781087680340,1787,Cluster API - Search Funds Transfer Report,503,Service Unavailable,Thread Group 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[503]]]
+
+****** comparison: [[[200]]]
+
+/",619,1850,5,5,https://cluster.africa/clusterapi/api/Reports/FundsTransferTransactionsReport,1786,0,636
+1781087680669,1570,Cluster API - Search Funds Transfer Report,503,Service Unavailable,Thread Group 1-2,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[503]]]
+
+****** comparison: [[[200]]]
+
+/",619,1850,4,4,https://cluster.africa/clusterapi/api/Reports/FundsTransferTransactionsReport,1569,0,422
+1781087681067,1568,Cluster API - Search Funds Transfer Report,503,Service Unavailable,Thread Group 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[503]]]
+
+****** comparison: [[[200]]]
+
+/",619,1850,3,3,https://cluster.africa/clusterapi/api/Reports/FundsTransferTransactionsReport,1568,0,422
+1781087681467,1535,Cluster API - Search Funds Transfer Report,503,Service Unavailable,Thread Group 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[503]]]
+
+****** comparison: [[[200]]]
+
+/",619,1850,2,2,https://cluster.africa/clusterapi/api/Reports/FundsTransferTransactionsReport,1534,0,419
+1781087681867,1594,Cluster API - Search Funds Transfer Report,503,Service Unavailable,Thread Group 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[503]]]
+
+****** comparison: [[[200]]]
+
+/",619,1850,1,1,https://cluster.africa/clusterapi/api/Reports/FundsTransferTransactionsReport,1593,0,443
